@@ -25,16 +25,18 @@ working as plain search.
 
 ## Install
 
-From GitHub, with `pnpm` or `npm` in the profile:
-
-```sh
-npm install github:edanko/dsh-kartta
-```
-
-Or from an agent with `plugin_manager`:
+From an agent with `plugin_manager` — the DeepSeek Harness way, which installs the bundle and both of its rows:
 
 ```
 plugin_manager action=install_bundle target=github:edanko/dsh-kartta
+```
+
+In the Web GUI: **Plugins** > **Add plugin** > `github:edanko/dsh-kartta`.
+
+Or add it to the profile yourself:
+
+```sh
+pnpm add github:edanko/dsh-kartta
 ```
 
 To develop against a checkout instead, point the profile at this directory:
