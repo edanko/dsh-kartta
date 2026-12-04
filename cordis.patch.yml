@@ -1,0 +1,23 @@
+# dsh-kartta: one bundle, two rows.
+#
+# `dsh-kartta` carries the model guidance that routes navigation questions to
+# the code graph; `dsh-kartta-mcp` is the kartta MCP server that serves it.
+# Keep both `serverName` values equal: the guidance looks the server's tools up
+# under that name (`mcp__<serverName>__<tool>`).
+- insert:
+    - id: dsh-kartta
+      name: 'dsh-kartta'
+      config:
+        serverName: kartta
+    - id: dsh-kartta-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: kartta
+        transport: stdio
+        command: kartta-mcp
+        args: []
+        # Indexing a large repository is minutes of work, not seconds.
+        toolCallTimeoutMs: 300000
+        # A missing kartta-mcp must not stop the harness from booting; the
+        # guidance reports the outage instead.
+        failOnStartupError: false

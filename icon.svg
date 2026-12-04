@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <path d="M8.5 26.5H14.5Q17 26.5 17.7 24.1L20.8 12.9Q21.6 10.5 24.1 10.5H27.5" stroke="url(#kartta-route)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="8.5" cy="26.5" r="2.6" fill="#3F5BE0"/>
+  <circle cx="27.5" cy="10.5" r="2.6" fill="#3F5BE0"/>
+  <defs>
+    <linearGradient id="kartta-route" x1="8.5" y1="26.5" x2="27.5" y2="10.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69B9FF"/>
+      <stop offset="1" stop-color="#324DE2"/>
+    </linearGradient>
+  </defs>
+</svg>

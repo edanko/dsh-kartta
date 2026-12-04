@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Навигация по коду kartta",
+    "description": "Отвечает на навигационные вопросы по коду из графа kartta: Go, C, C++, Objective-C, Objective-C++, Rust, Python, TypeScript, TSX, JavaScript, Vue, PHP, Ruby, Lua, Bash, Puppet, Java, Kotlin, C#, daslang, Quirrel, BLK, DSHL, HLSL, Jam и Protocol Buffers идут через инструменты kartta для определений, вызовов, ссылок, реализаций, кто импортирует файл, структуры файла и последствий правки, а остальные языки и всё, что не является кодом, остаётся на grep, glob и read. Нужен MCP-сервер kartta, который запускается из этого же пакета как kartta-mcp: установите его командой cargo install --locked kartta-mcp. Ничего не индексируется, пока агент не вызовет index_root для репозитория; если сервер недоступен, подсказка называет запасной вариант. Отключение пакета возвращает обычный поиск везде.",
+    "detail": "docs/DETAIL.md"
+  }
+}

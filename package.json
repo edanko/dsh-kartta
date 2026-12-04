@@ -1,0 +1,53 @@
+{
+  "name": "dsh-kartta",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Routes code navigation for kartta-supported languages through the kartta code graph, and leaves every other file on grep, glob and read.",
+  "license": "MIT",
+  "author": "Egor Danko <qwertyone@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edanko/dsh-kartta.git"
+  },
+  "homepage": "https://github.com/edanko/dsh-kartta",
+  "bugs": {
+    "url": "https://github.com/edanko/dsh-kartta/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "plugin",
+    "code-navigation",
+    "code-graph",
+    "kartta",
+    "mcp"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

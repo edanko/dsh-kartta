@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <!-- The workspace: a stack of files. -->
+  <rect x="84" y="84" width="64" height="84" rx="8" stroke="#8A93A5" stroke-width="2.4"/>
+  <rect x="64" y="98" width="64" height="84" rx="8" stroke="#8A93A5" stroke-width="2.4"/>
+  <path d="M76 122H116M76 138H116M76 154H100" stroke="#8A93A5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- The fork: graph for supported languages, plain search for the rest. -->
+  <path d="M136 142C196 142 198 96 258 96L300 96" stroke="#5B8DEF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M304 90.5L315 96L304 101.5Z" fill="#5B8DEF"/>
+  <path d="M136 142C196 142 198 214 258 214L300 214" stroke="#8A93A5" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M304 208.5L315 214L304 219.5Z" fill="#8A93A5"/>
+
+  <!-- The code graph kartta answers from. -->
+  <path d="M315 96H331" stroke="#5B8DEF" stroke-width="2.2"/>
+  <path d="M342 96L398 64M342 96L398 130M398 64L458 96M398 130L458 96M458 96L508 66" stroke="#5B8DEF" stroke-width="2.2"/>
+  <circle cx="342" cy="96" r="11" stroke="#5B8DEF" stroke-width="2.6"/>
+  <circle cx="398" cy="64" r="11" stroke="#5B8DEF" stroke-width="2.6"/>
+  <circle cx="398" cy="130" r="11" stroke="#5B8DEF" stroke-width="2.6"/>
+  <circle cx="458" cy="96" r="11" stroke="#5B8DEF" stroke-width="2.6"/>
+  <circle cx="508" cy="66" r="11" stroke="#5B8DEF" stroke-width="2.6"/>
+
+  <!-- A file that is not code, reached by text search. -->
+  <path d="M315 214H330" stroke="#8A93A5" stroke-width="2.2"/>
+  <rect x="330" y="168" width="112" height="86" rx="8" stroke="#8A93A5" stroke-width="2.4"/>
+  <path d="M348 194H410M348 210H410M348 226H382" stroke="#8A93A5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="474" cy="214" r="27" stroke="#41C9A0" stroke-width="3.2"/>
+  <path d="M493 233L514 254" stroke="#41C9A0" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
