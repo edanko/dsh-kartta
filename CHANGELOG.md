@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-06
+
+### Added
+
+- `bin/slim.mjs`: a transparent stdio proxy in front of `kartta-mcp` that shortens each tool description in the
+  `tools/list` answer to the sentence that decides the call. Names, types, required fields, enums and defaults are
+  copied unchanged, so every kartta call behaves as it does without the proxy. Measured on kartta 0.5.0: 42.2 KB →
+  27.7 KB, about 10.6K → 6.9K tokens (−34.5%) in the tool table of every request.
+- `lib/slim.js`: the compaction as pure functions — first sentence, word-boundary budget, structure-preserving
+  schema copy — with an end-to-end proxy test against a fake MCP server.
+- `KARTTA_SLIM=off` to forward the server's own descriptions, `KARTTA_SLIM_DESCRIPTION_LIMIT` and
+  `KARTTA_SLIM_PARAMETER_LIMIT` to change the budgets, and `KARTTA_MCP_COMMAND` / `KARTTA_MCP_ARGS` to proxy a
+  different server binary.
+
+### Changed
+
+- The `dsh-kartta-mcp` row now runs `bin/slim.mjs` with `process.execPath` from the installed bundle instead of
+  `kartta-mcp` directly. Replace that row's `command` and `args` with `kartta-mcp` to restore the direct connection.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "kartta code navigation",
-    "description": "Answers code navigation from the kartta code graph: Go, C, C++, Objective-C, Objective-C++, Rust, Python, TypeScript, TSX, JavaScript, Vue, PHP, Ruby, Lua, Bash, Puppet, Java, Kotlin, C#, daslang, Quirrel, BLK, DSHL, HLSL, Jam and Protocol Buffers go through kartta's definition, call, reference, implementation, importer, outline and impact tools, while every other language, and every file that is not code, stays on grep, glob and read. Needs the kartta MCP server, which the bundle starts as kartta-mcp: install it with cargo install --locked kartta-mcp. Nothing is indexed until the agent calls index_root on a repository; the guidance names the fallback when the server is missing. Turning the bundle off restores plain search everywhere.",
+    "description": "Answers code navigation from the kartta code graph: Go, C, C++, Objective-C, Objective-C++, Rust, Python, TypeScript, TSX, JavaScript, Vue, PHP, Ruby, Lua, Bash, Puppet, Java, Kotlin, C#, daslang, Quirrel, BLK, DSHL, HLSL, Jam and Protocol Buffers go through kartta's definition, call, reference, implementation, importer, outline and impact tools, while every other language, and every file that is not code, stays on grep, glob and read. Needs the kartta MCP server, which the bundle starts as kartta-mcp: install it with cargo install --locked kartta-mcp. Nothing is indexed until the agent calls index_root on a repository; the guidance names the fallback when the server is missing. The bundle also compacts the server's tool descriptions, keeping the tool table of every request about a third smaller. Turning the bundle off restores plain search everywhere.",
     "detail": "docs/DETAIL.md"
   }
 }

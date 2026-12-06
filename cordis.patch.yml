@@ -4,6 +4,19 @@
 # the code graph; `dsh-kartta-mcp` is the kartta MCP server that serves it.
 # Keep both `serverName` values equal: the guidance looks the server's tools up
 # under that name (`mcp__<serverName>__<tool>`).
+#
+# The MCP row runs `bin/slim.mjs`, a stdio proxy in front of the real server. It
+# forwards every message unchanged except that each `tools/list` answer has its
+# tool descriptions shortened to the sentence that decides the call — the
+# schemas keep their names, types and required fields, so every kartta call
+# behaves as it did before. Of the 42.2 KB that kartta 0.5.0 spends on 19 tool
+# schemas, 28.8 KB is description text; keeping the first sentence of each one
+# leaves 27.7 KB in total, which is about a third less in every request.
+#
+# The proxy path is the installed bundle inside the profile's `node_modules`,
+# which is where a profile puts every installed bundle, whether it is linked to
+# a checkout or fetched. `process.execPath` runs the same Node that runs the
+# Harness; `ELECTRON_RUN_AS_NODE` makes the Desktop build behave as Node.
 - insert:
     - id: dsh-kartta
       name: 'dsh-kartta'
@@ -14,8 +27,12 @@
       config:
         serverName: kartta
         transport: stdio
-        command: kartta-mcp
-        args: []
+        command: !!js process.execPath
+        args:
+          - !!js "(ctx.get('profileContext')?.dir ?? process.env.DSH_PROFILE_DIR ?? '') + '/node_modules/dsh-kartta/bin/slim.mjs'"
+        env:
+          # Runs the Desktop build's Electron executable as Node; Node ignores it.
+          ELECTRON_RUN_AS_NODE: '1'
         # Indexing a large repository is minutes of work, not seconds.
         toolCallTimeoutMs: 300000
         # A missing kartta-mcp must not stop the harness from booting; the
