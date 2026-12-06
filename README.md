@@ -9,7 +9,10 @@ files that graph does not cover.
 [kartta](https://github.com/GaijinEntertainment/kartta) indexes a repository once and builds a code graph for each
 language it ships: where a symbol is defined, who calls it, what it calls, where it is used, what implements a type,
 which files import a file, and what an edit reaches. This bundle connects kartta's MCP server and contributes the
-routing policy that decides which questions go to the graph and which stay on `grep`, `glob` and `read`.
+routing policy that decides which questions go to the graph and which stay on `grep`, `glob` and `read`. It also
+compacts the server's tool descriptions, which are the largest single item in the model's tool table: about 10.6K
+tokens for kartta 0.5.0, roughly a third of which is prose that restates the shape of a result the model learns from
+the first call. The proxy in front of the server keeps that prose out of every request.
 
 ## Requirements
 
@@ -46,7 +49,7 @@ plugin_manager action=install_bundle target=/path/to/dsh-kartta
 ```
 
 Both rows are inserted by `cordis.patch.yml`: `dsh-kartta` (the guidance) and `dsh-kartta-mcp` (the MCP connection
-to `kartta-mcp` as server name `kartta`).
+to `kartta-mcp` as server name `kartta`, through the description-compacting proxy).
 
 ## What the agent is told
 
@@ -80,13 +83,39 @@ Both rows are in `cordis.patch.yml`; edit and reinstall to change it.
 | --- | --- | --- | --- |
 | `dsh-kartta` | `serverName` | `kartta` | MCP server whose tools the guidance governs |
 | `dsh-kartta-mcp` | `serverName` | `kartta` | Must equal the row above |
-| `dsh-kartta-mcp` | `command` / `args` | `kartta-mcp` / none | Server executable |
+| `dsh-kartta-mcp` | `command` / `args` | `process.execPath` / `bin/slim.mjs` | The proxy that runs `kartta-mcp` |
 | `dsh-kartta-mcp` | `toolCallTimeoutMs` | `300000` | Indexing a large repository takes minutes |
 | `dsh-kartta-mcp` | `failOnStartupError` | `false` | A missing server must not stop the harness |
 
 kartta's own settings are environment variables on that row, for example `KARTTA_CACHE_DIR` to share per-file data
 between builds, `KARTTA_WATCH=off` to take edits only through `refresh`, `KARTTA_MAX_ROOTS` to hold more
 repositories at once, or `KARTTA_UPDATE_CHECK=off` to disable the daily release check.
+
+## Tool descriptions
+
+Every model request carries the schema of every callable tool, and kartta 0.5.0 describes each of its 19 tools with
+a paragraph about the shape of the result plus a paragraph per parameter. That prose is the largest part of the
+tool table: 42.2 KB, roughly 10.6K tokens.
+
+`bin/slim.mjs` is a transparent stdio proxy in front of the server. It forwards every JSON-RPC message unchanged,
+except that the answer to `tools/list` has each description shortened to its first sentence — the one that says what
+the tool does, with the parameters, constraints and valid values kept — and a sentence longer than its budget is cut
+at a word boundary. Names, types, required fields, enums and defaults are never touched, so every kartta call
+behaves exactly as before. Measured against kartta 0.5.0: **42.2 KB → 27.7 KB, about 10.6K → 6.9K tokens (−34.5%)**.
+
+The proxy is on by default because the trade is in its favour: response-shape prose is learned from the first call
+result, so carrying it in every request buys nothing after the first use. Raise or lower the budgets, or turn it off:
+
+| Variable on the `dsh-kartta-mcp` row | Effect |
+| --- | --- |
+| `KARTTA_SLIM=off` | Forward the server's own descriptions untouched |
+| `KARTTA_SLIM_DESCRIPTION_LIMIT` | Character budget for a tool's top-level description (default `400`) |
+| `KARTTA_SLIM_PARAMETER_LIMIT` | Character budget for one parameter description (default `240`) |
+| `KARTTA_MCP_COMMAND` / `KARTTA_MCP_ARGS` | Server to proxy (default `kartta-mcp`; `KARTTA_MCP_ARGS` is a JSON array or words) |
+
+If you install kartta-mcp somewhere else, or want the older direct connection, replace the row's `command` and
+`args` with `kartta-mcp`.
+
 
 ## Limits
 
@@ -105,14 +134,15 @@ repositories at once, or `KARTTA_UPDATE_CHECK=off` to disable the daily release 
 
 ## Develop
 
-The plugin's only logic is the policy it contributes, so the tests drive `apply()` through a stub context and assert
-the guidance it registers:
+Two pieces have logic to test: the guidance (driven through a stub context) and the description compaction (pure
+functions plus an end-to-end proxy test against a fake MCP server):
 
 ```sh
 npm test
 ```
 
-`node --test` runs [tests/index.test.mjs](tests/index.test.mjs); CI runs it on Node 20, 22 and 24.
+`node --test` runs [tests/index.test.mjs](tests/index.test.mjs) and [tests/slim.test.mjs](tests/slim.test.mjs); CI
+runs them on Node 20, 22 and 24.
 
 ## Files
 
@@ -120,7 +150,10 @@ npm test
 | --- | --- |
 | `cordis.patch.yml` | Inserts the guidance row and the MCP row |
 | `index.js` | The prompt section and its tool-aware availability check |
+| `lib/slim.js` | Description compaction: first sentence, budget, structure-preserving schema copy |
+| `bin/slim.mjs` | stdio proxy that runs `kartta-mcp` and compacts its `tools/list` answer |
 | `tests/index.test.mjs` | Guidance, availability and configuration tests |
+| `tests/slim.test.mjs`, `tests/fixtures/fake-kartta-mcp.mjs` | Compaction and proxy tests, with a fake MCP server |
 | `locale/en.json`, `locale/ru.json` | Plugin Manager title, description and detail document |
 | `docs/DETAIL.md`, `docs/preview.svg` | Detail page |
 | `icon.svg` | Plugin icon |
