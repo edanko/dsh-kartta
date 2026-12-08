@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-08
+
+### Changed
+
+- Track kartta 0.6.0. Its MCP tool surface is unchanged from 0.5.0 — the same 19 tools with the same names, schemas
+  and language list — so neither the guidance nor the proxy needed a code change. The description compaction is
+  re-measured against it: 42.4 KB → 27.7 KB, about 10.6K → 6.9K tokens (−34.7%).
+- `README.md`, `cordis.patch.yml` and `index.js` now name kartta 0.6.0 and its measured sizes.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
