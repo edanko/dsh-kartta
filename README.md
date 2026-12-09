@@ -11,7 +11,7 @@ language it ships: where a symbol is defined, who calls it, what it calls, where
 which files import a file, and what an edit reaches. This bundle connects kartta's MCP server and contributes the
 routing policy that decides which questions go to the graph and which stay on `grep`, `glob` and `read`. It also
 compacts the server's tool descriptions, which are the largest single item in the model's tool table: about 10.6K
-tokens for kartta 0.6.0, roughly a third of which is prose that restates the shape of a result the model learns from
+tokens for kartta 0.8.0, roughly a third of which is prose that restates the shape of a result the model learns from
 the first call. The proxy in front of the server keeps that prose out of every request.
 
 ## Requirements
@@ -93,15 +93,15 @@ repositories at once, or `KARTTA_UPDATE_CHECK=off` to disable the daily release 
 
 ## Tool descriptions
 
-Every model request carries the schema of every callable tool, and kartta 0.6.0 describes each of its 19 tools with
+Every model request carries the schema of every callable tool, and kartta 0.8.0 describes each of its 19 tools with
 a paragraph about the shape of the result plus a paragraph per parameter. That prose is the largest part of the
-tool table: 42.4 KB, roughly 10.6K tokens.
+tool table: 42.5 KB, roughly 10.6K tokens.
 
 `bin/slim.mjs` is a transparent stdio proxy in front of the server. It forwards every JSON-RPC message unchanged,
 except that the answer to `tools/list` has each description shortened to its first sentence — the one that says what
 the tool does, with the parameters, constraints and valid values kept — and a sentence longer than its budget is cut
 at a word boundary. Names, types, required fields, enums and defaults are never touched, so every kartta call
-behaves exactly as before. Measured against kartta 0.6.0: **42.4 KB → 27.7 KB, about 10.6K → 6.9K tokens (−34.7%)**.
+behaves exactly as before. Measured against kartta 0.8.0: **42.5 KB → 27.7 KB, about 10.6K → 6.9K tokens (−34.9%)**.
 
 The proxy is on by default because the trade is in its favour: response-shape prose is learned from the first call
 result, so carrying it in every request buys nothing after the first use. Raise or lower the budgets, or turn it off:
@@ -129,7 +129,7 @@ If you install kartta-mcp somewhere else, or want the older direct connection, r
   names a file of another language).
 - **Nothing is indexed automatically.** Until the agent calls `index_root`, every kartta query answers that the root
   is not held. Large trees take from seconds to minutes, and the first build is the slowest.
-- **kartta is 0.6.0.** Its tool set and its language list may change in later releases; `index_stats` is
+- **kartta is 0.8.0.** Its tool set and its language list may change in later releases; `index_stats` is
   authoritative for the languages a root actually holds, and the guidance says so.
 
 ## Develop

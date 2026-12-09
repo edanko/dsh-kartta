@@ -9,8 +9,8 @@
 # forwards every message unchanged except that each `tools/list` answer has its
 # tool descriptions shortened to the sentence that decides the call — the
 # schemas keep their names, types and required fields, so every kartta call
-# behaves as it did before. Of the 42.4 KB that kartta 0.6.0 spends on 19 tool
-# schemas, 28.9 KB is description text; keeping the first sentence of each one
+# behaves as it did before. Of the 42.5 KB that kartta 0.8.0 spends on 19 tool
+# schemas, 29.1 KB is description text; keeping the first sentence of each one
 # leaves 27.7 KB in total, which is about a third less in every request.
 #
 # The proxy path is the installed bundle inside the profile's `node_modules`,

@@ -23,7 +23,7 @@ const SECTION = 'tool:kartta-navigation'
  */
 const ORDER = 2250
 
-/** Languages the kartta 0.6.0 engine builds a code graph for. */
+/** Languages the kartta 0.8.0 engine builds a code graph for. */
 const SUPPORTED_LANGUAGES = 'Go, C, C++, Objective-C, Objective-C++, Rust, Python, TypeScript, TSX, JavaScript, Vue, '
   + 'PHP, Ruby, Lua, Bash, Puppet, Java, Kotlin, C#, daslang, Quirrel, BLK, DSHL, HLSL, Jam and Protocol Buffers'
 

@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-10
+
+### Changed
+
+- Track kartta 0.8.0. Its MCP tool surface is unchanged from 0.6.0 — the same 19 tools with the same names, schemas,
+  parameter descriptions and language list — and the proxy's compacted `tools/list` is byte-for-byte what 0.6.0
+  produced, because the two changed descriptions (`find_callers`, `find_implementations`) only gained clauses after
+  their first sentence. The description sizes are re-measured against it: 42.5 KB, of which 29.1 KB is description
+  text, compacted to 27.7 KB — about 10.6K → 6.9K tokens (−34.9%).
+- The release itself tightens graph binding for C++, Rust, TS/JS and C# and makes `find_symbols` answer keyword
+  matches before any fill-up hits; neither changes what the guidance or the proxy does.
+- `README.md`, `cordis.patch.yml` and `index.js` now name kartta 0.8.0 and its measured sizes.
+
 ## [0.2.1] - 2026-12-08
 
 ### Changed
