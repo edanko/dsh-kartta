@@ -1,6 +1,6 @@
 {
   "name": "dsh-kartta",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "description": "Routes code navigation for kartta-supported languages through the kartta code graph, and leaves every other file on grep, glob and read.",
   "license": "MIT",
