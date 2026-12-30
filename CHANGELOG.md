@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-30
+
+### Changed
+
+- Track kartta-mcp 0.10.0. The 0.9 server serves a compact six-tool set by default; the `dsh-kartta-mcp` row now
+  sets `KARTTA_TOOLS=explicit` so the server keeps the explicit tool set the guidance is built on. In that set
+  0.10.0 adds `task_files` — it ranks the files a change described in words concerns — and the guidance now names
+  it; `find_implementations` and `grep` gain `types_under` and `enclosing`, and the input schemas drop the
+  `$schema` keyword and `default: null` entries. The 19 tools of 0.8.0 keep their names.
+- The description sizes are re-measured against 0.10.0: 43.0 KB, of which 31.0 KB is description text, compacted
+  to 27.0 KB — about 10.8K → 6.8K tokens (−37.2%).
+- `README.md`, `cordis.patch.yml` and `index.js` now name kartta 0.10.0 and its measured sizes.
+
 ## [0.2.2] - 2026-12-10
 
 ### Changed

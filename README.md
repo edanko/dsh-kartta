@@ -10,8 +10,8 @@ files that graph does not cover.
 language it ships: where a symbol is defined, who calls it, what it calls, where it is used, what implements a type,
 which files import a file, and what an edit reaches. This bundle connects kartta's MCP server and contributes the
 routing policy that decides which questions go to the graph and which stay on `grep`, `glob` and `read`. It also
-compacts the server's tool descriptions, which are the largest single item in the model's tool table: about 10.6K
-tokens for kartta 0.8.0, roughly a third of which is prose that restates the shape of a result the model learns from
+compacts the server's tool descriptions, which are the largest single item in the model's tool table: about 10.8K
+tokens for kartta 0.10.0, roughly a third of which is prose that restates the shape of a result the model learns from
 the first call. The proxy in front of the server keeps that prose out of every request.
 
 ## Requirements
@@ -61,7 +61,8 @@ tool guidance:
   Protocol Buffers. The section names the kartta tool for each navigation question:
   `find_symbols` and `read_definitions`, `find_callers` and `find_callees`, `find_references`,
   `find_implementations`, `find_importers`, `file_outline`, `find_call_path`, `impact_of_edit`,
-  `impact_of_change`, `find_unused`, and `find_files`, `glob_files`, `grep` and `list_dir` for the index itself.
+  `impact_of_change`, `find_unused` and `task_files`, and `find_files`, `glob_files`, `grep` and `list_dir` for the
+  index itself.
 - **Everything else stays on the old mechanism.** Languages kartta does not support, files that are not code, and
   text that is not a symbol, call or import stay on the built-in `grep`, `glob` and `read`.
 - **The root is named once.** kartta answers per indexed root, so the agent calls `index_root` with a repository's
@@ -91,17 +92,20 @@ kartta's own settings are environment variables on that row, for example `KARTTA
 between builds, `KARTTA_WATCH=off` to take edits only through `refresh`, `KARTTA_MAX_ROOTS` to hold more
 repositories at once, or `KARTTA_UPDATE_CHECK=off` to disable the daily release check.
 
+The row also pins `KARTTA_TOOLS=explicit`: kartta-mcp 0.9+ serves a compact six-tool set by default, while this
+bundle's guidance is built on the explicit tool set.
+
 ## Tool descriptions
 
-Every model request carries the schema of every callable tool, and kartta 0.8.0 describes each of its 19 tools with
+Every model request carries the schema of every callable tool, and kartta 0.10.0 describes each of its 20 tools with
 a paragraph about the shape of the result plus a paragraph per parameter. That prose is the largest part of the
-tool table: 42.5 KB, roughly 10.6K tokens.
+tool table: 43.0 KB, roughly 10.8K tokens.
 
 `bin/slim.mjs` is a transparent stdio proxy in front of the server. It forwards every JSON-RPC message unchanged,
 except that the answer to `tools/list` has each description shortened to its first sentence — the one that says what
 the tool does, with the parameters, constraints and valid values kept — and a sentence longer than its budget is cut
 at a word boundary. Names, types, required fields, enums and defaults are never touched, so every kartta call
-behaves exactly as before. Measured against kartta 0.8.0: **42.5 KB → 27.7 KB, about 10.6K → 6.9K tokens (−34.9%)**.
+behaves exactly as before. Measured against kartta 0.10.0: **43.0 KB → 27.0 KB, about 10.8K → 6.8K tokens (−37.2%)**.
 
 The proxy is on by default because the trade is in its favour: response-shape prose is learned from the first call
 result, so carrying it in every request buys nothing after the first use. Raise or lower the budgets, or turn it off:
@@ -129,7 +133,7 @@ If you install kartta-mcp somewhere else, or want the older direct connection, r
   names a file of another language).
 - **Nothing is indexed automatically.** Until the agent calls `index_root`, every kartta query answers that the root
   is not held. Large trees take from seconds to minutes, and the first build is the slowest.
-- **kartta is 0.8.0.** Its tool set and its language list may change in later releases; `index_stats` is
+- **kartta is 0.10.0.** Its tool set and its language list may change in later releases; `index_stats` is
   authoritative for the languages a root actually holds, and the guidance says so.
 
 ## Develop
@@ -161,4 +165,3 @@ runs them on Node 20, 22 and 24.
 ## Licence
 
 [MIT](LICENSE) © Egor Danko
-

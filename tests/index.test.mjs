@@ -18,7 +18,7 @@ const TOOLS = [
   'find_symbols', 'read_definitions', 'find_callers', 'find_callees',
   'find_references', 'find_implementations', 'find_importers',
   'file_outline', 'find_call_path', 'impact_of_edit', 'impact_of_change',
-  'find_unused', 'find_files', 'glob_files', 'grep', 'list_dir',
+  'find_unused', 'task_files', 'find_files', 'glob_files', 'grep', 'list_dir',
 ]
 
 /** The tools the kartta MCP server contributes under the default name. */
