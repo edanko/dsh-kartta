@@ -23,7 +23,7 @@ const SECTION = 'tool:kartta-navigation'
  */
 const ORDER = 2250
 
-/** Languages the kartta 0.8.0 engine builds a code graph for. */
+/** Languages the kartta 0.10.0 engine builds a code graph for. */
 const SUPPORTED_LANGUAGES = 'Go, C, C++, Objective-C, Objective-C++, Rust, Python, TypeScript, TSX, JavaScript, Vue, '
   + 'PHP, Ruby, Lua, Bash, Puppet, Java, Kotlin, C#, daslang, Quirrel, BLK, DSHL, HLSL, Jam and Protocol Buffers'
 
@@ -40,6 +40,7 @@ function policy(prefix) {
     + 'the matches: find_symbols where a symbol is defined, then read_definitions for its source; find_callers and '
     + 'find_callees for who calls it and what it calls; find_references for every use; find_implementations, '
     + 'find_importers, file_outline, find_call_path, impact_of_edit, impact_of_change and find_unused for the rest; '
+    + 'task_files for the files a change described in words concerns; '
     + 'find_files, glob_files, grep and list_dir for paths and text inside the index.\n'
     + '\n'
     + 'Every call but index_root and index_stats names the root it answers from. index_stats with no root lists the '

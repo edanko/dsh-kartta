@@ -9,9 +9,9 @@
 # forwards every message unchanged except that each `tools/list` answer has its
 # tool descriptions shortened to the sentence that decides the call — the
 # schemas keep their names, types and required fields, so every kartta call
-# behaves as it did before. Of the 42.5 KB that kartta 0.8.0 spends on 19 tool
-# schemas, 29.1 KB is description text; keeping the first sentence of each one
-# leaves 27.7 KB in total, which is about a third less in every request.
+# behaves as it did before. Of the 43.0 KB that kartta 0.10.0 spends on 20 tool
+# schemas, 31.0 KB is description text; keeping the first sentence of each one
+# leaves 27.0 KB in total, which is about a third less in every request.
 #
 # The proxy path is the installed bundle inside the profile's `node_modules`,
 # which is where a profile puts every installed bundle, whether it is linked to
@@ -33,6 +33,10 @@
         env:
           # Runs the Desktop build's Electron executable as Node; Node ignores it.
           ELECTRON_RUN_AS_NODE: '1'
+          # kartta-mcp 0.9+ serves a compact six-tool set by default; this
+          # plugin's guidance is built on the explicit tool set (19 tools in
+          # 0.8.0, 20 in 0.10.0), which the server keeps under this name.
+          KARTTA_TOOLS: 'explicit'
         # Indexing a large repository is minutes of work, not seconds.
         toolCallTimeoutMs: 300000
         # A missing kartta-mcp must not stop the harness from booting; the
